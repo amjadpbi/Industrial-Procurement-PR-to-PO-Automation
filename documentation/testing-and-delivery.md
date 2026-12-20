@@ -2,29 +2,43 @@
 
 ## Delivery approach
 
-As described in the project brief, requirements were collected and reviewed, the existing workflow concept was examined, and an interactive HTML wireframe was developed, reviewed, and refined. A walkthrough was shared with the client, and feedback was incorporated before application development. The solution was independently designed and developed in the client's Microsoft environment.
+The project began with requirements collection and review of the existing workflow concept and available screenshots. An interactive HTML wireframe was developed to show the proposed screens, user interactions, and workflow. It was reviewed and refined, and a Loom walkthrough was shared with the client. Client feedback was incorporated before application development.
 
-## Evidence available
+The Power Apps Canvas App and supporting Power Automate workflows were independently designed and developed in the client's Microsoft environment.
 
-- Eight screenshots: application screens and a workflow designer view.
-- One interactive HTML wireframe portfolio copy, with selected sample identities and identifiers anonymized and explicitly labeled as a demo.
-- No test plan, test execution log, acceptance record, deployment package, or production-operation evidence was supplied.
+## End-to-end testing
 
-## Status by evidence type
+Core workflows were tested on December 2, 2026, using one account in both requester and approver roles.
 
-| Category | Status |
-|---|---|
-| Implemented | The project brief states that the solution was designed and developed. A production Power Apps package or source was not supplied for independent verification. |
-| Screen evidence | Screens and controls are visible in supplied images. |
-| Tested | No test evidence supplied. |
-| Demonstrated | An interactive HTML wireframe was supplied; its behavior is simulated. A client walkthrough is stated in the project brief. |
-| Deployed / operational | Not established by supplied materials. |
-| Requires validation | End-to-end PR submission, multi-line handling, approval routing, notifications, access control, PR/PO number handling, and report export. |
+The end-to-end test covered:
 
-## Before making stronger delivery claims
+- Creating rental and non-rental request lines.
+- Submitting selected request lines.
+- Sending one grouped email containing the submitted lines to the approver.
+- Approving and rejecting request lines.
+- Sending approval and rejection notifications, including the rejection comment.
+- Saving a PO number.
+- Viewing report summary cards.
+- Sending the filtered CSV report by email.
 
-- Do not present the wireframe's assumed approval tiers as confirmed business rules.
-- Add test, acceptance, and deployment statements only when evidence is available.
-- Validate the end-to-end workflow, permissions, email delivery, PR/PO handling, and report export before describing the solution as operational.
+Earlier application checks also covered role-based behavior, user management, and request status tracking.
 
-The supplied screenshots are included unchanged. The wireframe's selected sample values are anonymized, and its approval tiers remain assumptions. See [screenshots](../screenshots/README.md) and [wireframe](../wireframe/README.md).
+## Delivery status
+
+**Project status: Completed delivery.**
+
+The Power Apps procurement solution and supporting Power Automate workflows were built. Core request creation, approval, rejection, notification, PO number, and reporting workflows were demonstrated through end-to-end testing.
+
+The primary end-to-end transaction test used one account as both requester and approver. It did not establish multi-user production validation.
+
+## Remaining client-side dependencies and further validation
+
+The following items remained outside the completed end-to-end test:
+
+1. **Dynamic approver onboarding:** The automatic access approval path was implemented but still required end-to-end testing with a second real user.
+2. **SharePoint permissions:** Each intended user needs the required SharePoint site membership and permissions. Application access registration does not grant SharePoint site membership.
+3. **Shared mailbox:** Shared mailbox configuration remained a client-side requirement where the client wanted notifications sent from a shared mailbox.
+4. **Flow ownership:** Final Power Automate flow ownership and co-owner arrangements needed to be confirmed in the client's environment.
+5. **Environment alignment:** The client needed to confirm final flow ownership and environment alignment.
+
+These dependencies should be completed before describing the solution as fully operational for all intended users. This case study does not claim that every user was onboarded or that production operation for all users was independently validated.
