@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PR Approval App - Wireframe v3</title>
+<style>
+:root{--ink:#1a1d33;--navy:#14172e;--mut:#5d6285;--row:#e9ebf5;--ok:#1f8f4e;--bad:#c0392b;--warn:#b7791f}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.4 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--ink);background:#2a3270;min-height:100vh}
+.demo{background:#0e0f14;color:#c9ccd6;font-size:12px;padding:6px 16px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.demo select{padding:3px 6px;border-radius:4px}
+.demo label{display:flex;gap:5px;align-items:center;cursor:pointer}
+.app{min-height:calc(100vh - 34px);background:linear-gradient(160deg,#252c66 0%,#4a58a6 48%,#2c3578 100%);padding:0 0 40px}
+.ph{display:grid;grid-template-columns:240px 1fr 240px;align-items:center;padding:14px 22px;color:#fff}
+.logo{border:1.5px dashed #aab0d8;color:#c7cbe8;padding:6px 10px;font-size:12px;width:max-content;border-radius:4px}
+.ph h1{font:600 24px Georgia,"Times New Roman",serif;margin:0;text-align:center}
+.ph .r{display:flex;justify-content:flex-end;gap:14px;align-items:center}
+.home{background:none;border:0;color:#fff;cursor:pointer;padding:4px}
+.rf{color:#cfd3f0;font-size:12px;text-decoration:underline;cursor:pointer;background:none;border:0}
+.page{display:none;padding:0 22px}.page.on{display:block}
+.panel{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:16px;margin-bottom:16px;color:#fff}
+.panel h2{font:600 16px Georgia,serif;margin:0 0 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:12px}
+.f label{display:block;font-size:12px;color:#d6d9f3;margin-bottom:3px}
+.f input,.f select{width:100%;padding:8px;border:1.5px solid #8d93c4;border-radius:4px;font:inherit;background:#fff;color:var(--ink)}
+.f input[readonly]{background:#dfe2f0;color:#4a4f70}
+.f input:disabled,.f select:disabled{background:repeating-linear-gradient(45deg,#cfd2e3,#cfd2e3 6px,#bfc3d8 6px,#bfc3d8 12px);color:#777;cursor:not-allowed}
+.f .seg{display:flex;gap:14px;padding:8px 0}
+.req::after{content:" *";color:#ff8a80}
+.btn{font:inherit;padding:8px 16px;border-radius:6px;border:0;background:#aeb4dc;color:var(--ink);cursor:pointer;font-weight:600}
+.btn.g{background:#3fbf5f;color:#06280f}.btn.ok{background:#3fbf5f;color:#06280f}.btn.bad{background:#e8695c;color:#fff}.btn.pri{background:#fff;color:var(--navy)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.err{color:#ffb3aa;font-size:13px;min-height:18px;margin:4px 0}
+.fb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.fb select,.fb input{width:100%;padding:8px;border:1.5px solid #8d93c4;border-radius:4px;background:#fff;font:inherit}
+.tw{overflow-x:auto;border-radius:6px}
+table{border-collapse:separate;border-spacing:0 4px;width:100%;font-size:13px}
+th{background:var(--navy);color:#fff;padding:8px 10px;text-align:left;white-space:nowrap;font-weight:600}
+td{background:var(--row);color:var(--ink);padding:8px 10px;white-space:nowrap;border-top:1px solid #aab0d4;border-bottom:1px solid #aab0d4}
+td.n,th.n{text-align:right}
+tr:hover td{background:#dde1f3}
+td:first-child{border-left:1px solid #aab0d4}
+.ico{background:none;border:0;cursor:pointer;color:var(--navy);padding:2px;display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:12px}
+.ico.sm{border:1.5px solid var(--navy);border-radius:4px;padding:2px 8px}
+.pill{display:inline-block;padding:1px 9px;border-radius:11px;font-size:12px;border:1.5px solid;background:#fff;font-weight:600}
+.s-Pending{color:var(--warn);border-color:var(--warn)}.s-Approved{color:var(--ok);border-color:var(--ok)}.s-Rejected{color:var(--bad);border-color:var(--bad)}.s-Draft{color:#666;border-color:#888}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;max-width:900px;margin:10px auto}
+.tile{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:22px;text-align:center}
+.tile .ttl{display:inline-block;border:1.5px solid #fff;color:#fff;font:600 17px Georgia,serif;padding:8px 36px;margin-bottom:18px}
+.tile .btn{display:block;width:230px;margin:10px auto;position:relative}
+.bdg{background:var(--bad);color:#fff;border-radius:10px;padding:0 7px;font-size:12px;position:absolute;right:8px;top:8px}
+.welcome{text-align:center;color:#fff;font:600 20px Georgia,serif;margin:10px 0}
+.bulk{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.bulk input{flex:1;min-width:240px;padding:8px;border:1.5px solid #8d93c4;border-radius:4px;font:inherit}
+.empty{padding:34px;text-align:center;color:#d6d9f3;border:1.5px dashed #8d93c4;border-radius:8px}
+.pa{display:none;font:11px ui-monospace,Consolas,monospace;background:#fff7d6;border:1px dashed #c9a227;color:#7a5d00;padding:1px 6px;border-radius:4px;margin-left:6px;font-weight:400}
+.bn{display:none;background:#fff7d6;border:1.5px dashed #c9a227;color:#5e4800;border-radius:8px;padding:12px 16px;font-size:13px;margin-bottom:16px}
+.bn ul{margin:6px 0 0;padding-left:18px}
+body.notes .pa{display:inline-block}body.notes .bn{display:block}
+#ov{position:fixed;inset:0;background:rgba(10,12,30,.6);display:none;align-items:center;justify-content:center;z-index:30;padding:20px}
+#ov.on{display:flex}
+#modal{background:#fff;color:var(--ink);border-radius:10px;max-width:760px;width:100%;max-height:88vh;overflow:auto;padding:20px}
+#modal h3{margin:0 0 10px;font:600 18px Georgia,serif;display:flex;justify-content:space-between}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.kv span{display:block;font-size:12px;color:var(--mut)}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.step{display:flex;gap:8px;border:1.5px solid #b9bdd6;border-radius:7px;padding:7px 10px;font-size:12px;min-width:170px}
+.dot{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--mut);display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.step.Pending{border-color:var(--warn)}.step.Approved{border-color:var(--ok)}.step.Approved .dot{background:var(--ok);border-color:var(--ok);color:#fff}
+.step.Rejected{border-color:var(--bad)}.step.Rejected .dot{background:var(--bad);border-color:var(--bad);color:#fff}.step.Waiting{opacity:.55}
+.tl{border-left:2px solid #b9bdd6;margin:6px 0 12px 8px;padding-left:14px}
+.tl div{margin-bottom:8px}
+.chip{display:inline-block;border:1.5px solid #b9bdd6;border-radius:14px;padding:2px 10px;font-size:12px;margin:2px 4px 2px 0}
+.mut{color:var(--mut)}
+.drop{border:1.5px dashed #8d93c4;border-radius:6px;padding:12px;color:#d6d9f3;background:rgba(255,255,255,.06);font-size:13px}
+.fchip{display:inline-flex;gap:6px;align-items:center;background:#fff;color:var(--ink);border-radius:14px;padding:2px 10px;font-size:12px;margin:8px 6px 0 0}
+.fchip button{border:0;background:none;color:var(--bad);cursor:pointer;font-weight:700}
+#toast{position:fixed;bottom:22px;right:22px;background:#0e0f14;color:#fff;padding:12px 18px;border-radius:8px;opacity:0;transition:opacity .25s;pointer-events:none;max-width:420px;z-index:40}
+#toast.on{opacity:1}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fb{grid-template-columns:repeat(2,minmax(0,1fr))}.ph{grid-template-columns:1fr}.kv{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="demo">
+  <b>Wireframe demo only</b>
+  <label>Sign in as <select id="userSel"></select></label>
+  <label><input type="checkbox" id="notesTgl"> Show Power Apps notes</label>
+</div>
+<div class="app">
+  <header class="ph">
+    <div class="logo">[ Company logo ]</div>
+    <h1 id="ttl">PR Approval Application</h1>
+    <div class="r"><button class="rf" id="rfAll" style="display:none">Reset Filters</button>
+      <button class="home" id="btnHome" title="Home" style="display:none"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg></button></div>
+  </header>
+
+  <!-- HOME -->
+  <section id="p-home" class="page on">
+    <div class="welcome" id="welcome"></div>
+    <div class="row" style="justify-content:center;margin-bottom:10px"><button class="btn g" id="btnInstr">Instructions to use this App</button></div>
+    <div class="bn"><b>Build notes (screen: scrHome)</b><ul><li>Three navigation buttons using Navigate(). The badge on View Requests is CountRows of lines waiting on the signed-in approver.</li><li>Welcome name from User().FullName.</li></ul></div>
+    <div class="tiles"><div class="tile"><div class="ttl">Purchase Requests</div>
+      <button class="btn" data-go="create">Create PR</button>
+      <button class="btn" data-go="approve">View Requests<span class="bdg" id="bdgAp">0</span></button>
+      <button class="btn" data-go="status">View Status</button></div></div>
+  </section>
+
+  <!-- CREATE -->
+  <section id="p-create" class="page">
+    <div class="bn"><b>Build notes (screen: scrCreatePR)</b><ul>
+      <li>One SharePoint list item per line (list PR_Lines). Drafts are items with Status = Draft, so they survive closing the app.</li>
+      <li>The entry area is a SharePoint form in New mode. Its field cards take values from these controls, and the Attachments card lets the user pick several files. SubmitForm saves the line and its files together, so no separate attach step is needed.</li><li>Vendor name is a combo box fed by an ApprovedVendors list, enabled only for Rental lines.</li>
+      <li>Approver comes from an ApprovalMatrix list (amount from, amount to, level, approver role). Submit uses ForAll(Filter(colLines, Selected), Patch(...)).</li></ul></div>
+    <div class="panel"><h2>New PR line <span style="font:12px system-ui;color:#d6d9f3">* required</span></h2>
+      <div class="grid">
+        <div class="f"><label>Request date <span class="pa">Today()</span></label><input id="fDate" readonly></div>
+        <div class="f"><label class="req">Material code <span class="pa">ComboBox: MaterialMaster</span></label><select id="fMat"></select></div>
+        <div class="f"><label>Equipment name</label><input id="fName" readonly></div>
+        <div class="f"><label>Desc</label><input id="fDesc" readonly></div>
+        <div class="f"><label class="req">Quantity <span class="pa">Number input</span></label><input id="fQty" type="number" min="1" step="1" value="1"></div>
+        <div class="f"><label>UOM</label><input id="fUom" readonly></div>
+        <div class="f"><label>Unit value</label><input id="fPrice" readonly></div>
+        <div class="f"><label>Total value <span class="pa">Qty * Unit value</span></label><input id="fTotal" readonly></div>
+        <div class="f"><label>Currency</label><input id="fCur" readonly></div>
+        <div class="f"><label class="req">Rental / Non rental <span class="pa">Radio</span></label><div class="seg"><label><input type="radio" name="rt" value="Non-rental" checked> Non-rental</label><label><input type="radio" name="rt" value="Rental"> Rental</label></div></div>
+        <div class="f"><label>Vendor name (approved vendors) <span class="pa">ComboBox: ApprovedVendors, DisplayMode by Rental</span></label><select id="fVendor" disabled></select></div>
+        <div class="f"><label>Rent start date</label><input id="fRs" type="date" disabled></div>
+        <div class="f"><label>Rent end date</label><input id="fRe" type="date" disabled></div>
+        <div class="f"><label class="req">Project # <span class="pa">Dropdown: Projects</span></label><select id="fProj"></select></div>
+        <div class="f"><label>Project desc</label><input id="fProjDesc" readonly></div>
+        <div class="f"><label>Requester ID / name <span class="pa">User() + EmployeeMaster</span></label><input id="fReq" readonly></div>
+        <div class="f"><label>Approver ID <span class="pa">ApprovalMatrix lookup</span></label><input id="fAid" readonly></div>
+        <div class="f"><label>Approver name</label><input id="fAname" readonly></div>
+        <div class="f" style="grid-column:span 2"><label>Approval route (by line total)</label><input id="fRoute" readonly></div>
+      </div>
+      <div class="f" style="margin-bottom:8px"><label class="req">Attachments (at least one per line) <span class="pa">Attachments control inside the form</span></label>
+        <div class="drop">Choose one or more files: PDF, XLSX, DOCX, JPG or PNG, max 10 MB each. For rentals include the vendor quotation.<div style="margin-top:8px"><input type="file" id="fFiles" multiple></div></div>
+        <div id="fChips"></div></div>
+      <div class="err" id="lineErr"></div>
+      <div class="row"><button class="btn pri" id="btnAdd">Add line</button><button class="btn" id="btnClear">Clear</button></div>
+    </div>
+    <div class="panel"><h2>Select all line item and submit <span style="font:13px system-ui" id="selCount"></span></h2>
+      <div class="tw"><table id="tDraft"></table></div>
+      <div id="dEmpty" class="empty" style="display:none">No draft lines yet. Add a line above.</div>
+      <div class="err" id="subErr"></div>
+      <div class="row"><button class="btn g" id="btnSubmit" disabled>Submit selected</button>
+        <span style="font-size:12px;color:#d6d9f3">Attachments are added in the form above. Every line needs at least one (this rule can change after client feedback).</span></div>
+    </div>
+  </section>
+
+  <!-- APPROVAL -->
+  <section id="p-approve" class="page">
+    <div class="bn"><b>Build notes (screen: scrViewRequests)</b><ul>
+      <li>Lines shown: Status = Pending Approval and current approver ID = signed-in user's employee ID.</li>
+      <li>Bulk action: ForAll(Filter(colLines, Selected), Patch(...)). Approving at the last level also writes the generated PR#. Reject requires a comment.</li></ul></div>
+    <div class="panel"><div class="fb">
+      <select id="apProj"></select><select id="apReq"></select>
+      <input id="apFrom" type="date" title="From date"><input id="apTo" type="date" title="To date"><span></span></div>
+      <div class="tw"><table id="tAp"></table></div>
+      <div id="apEmpty" class="empty" style="display:none">No lines are waiting for your approval. Try signing in as Shahzad (Line Manager).</div>
+      <div class="bulk"><input id="apComment" placeholder="Comment (required when rejecting)">
+        <button class="btn ok" id="btnApprove" disabled>Approve selected</button><button class="btn bad" id="btnReject" disabled>Reject selected</button><span id="apCount"></span></div>
+      <div class="err" id="apErr"></div>
+    </div>
+  </section>
+
+  <!-- STATUS -->
+  <section id="p-status" class="page">
+    <div class="bn"><b>Build notes (screen: scrViewStatus)</b><ul>
+      <li>Requesters see their own lines, approvers see their own lines plus lines routed to them, admin sees all.</li>
+      <li>Download report: Power Automate flow triggered from the button, builds an Excel or CSV from the filtered rows and returns it. Keep filters delegable (SharePoint list view threshold is 5,000 items).</li>
+      <li>PR# is written on final approval. PO# is filled by procurement and is read-only here.</li></ul></div>
+    <div class="panel"><div class="fb">
+      <select id="stStatus"><option value="">Select Status</option><option>Pending Approval</option><option>Approved</option><option>Rejected</option></select>
+      <select id="stProj"></select><select id="stReq"></select>
+      <input id="stFrom" type="date" title="From date"><input id="stTo" type="date" title="To date"></div>
+      <div class="row" style="margin-bottom:8px"><button class="btn pri" id="btnReport">Download report</button><span class="mut" style="color:#d6d9f3" id="stScope"></span></div>
+      <div class="tw"><table id="tSt"></table></div>
+      <div id="stEmpty" class="empty" style="display:none">No lines match the filters.</div>
+    </div>
+  </section>
+</div>
+<div id="ov"><div id="modal"></div></div>
+<div id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const fmt=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
+const todayStr=()=>new Date().toLocaleDateString('en-CA');
+const RATES={USD:1,EUR:1.08,GBP:1.27,AED:0.27,PKR:0.0036};
+const MATERIALS=[
+ {code:'MAT-001',name:'EQ-001',desc:'Sample equipment item 1',uom:'EA',price:1.5,cur:'USD'},
+ {code:'MAT-002',name:'EQ-002',desc:'Sample equipment item 2',uom:'EA',price:85,cur:'USD'},
+ {code:'MAT-003',name:'EQ-003',desc:'Sample equipment item 3',uom:'EA',price:4200,cur:'USD'},
+ {code:'MAT-004',name:'EQ-004',desc:'Sample equipment item 4',uom:'EA',price:38500,cur:'EUR'},
+ {code:'MAT-005',name:'EQ-005',desc:'Sample equipment item 5',uom:'EA',price:12500,cur:'PKR'}
+];
+const VENDORS=[{id:'V-1001',name:'Volt Rentals'},{id:'V-1002',name:'Gulf Power Rentals'},{id:'V-1003',name:'Al Noor Equipment'},{id:'V-1004',name:'Desert Equipment Hire'},{id:'V-1005',name:'Petro Lift Services'}];
+const PROJECTS=[{no:'PRJ-001',desc:'Sample Project Alpha'},{no:'PRJ-002',desc:'Sample Project Bravo'},{no:'PRJ-003',desc:'Sample Project Charlie'}];
+/* Assumed tiers on line total (USD equivalent). Replace with client values. */
+const TIERS=[{max:5000,roles:['Line Manager']},{max:25000,roles:['Line Manager','Department Head']},{max:100000,roles:['Line Manager','Department Head','Procurement Manager']},{max:Infinity,roles:['Line Manager','Department Head','Procurement Manager','Director']}];
+const USERS=[
+ {id:'2345',name:'Requester One',role:'Requester'},{id:'2346',name:'Hassan',role:'Requester'},
+ {id:'3101',name:'Shahzad',role:'Line Manager'},{id:'3102',name:'Imran',role:'Department Head'},
+ {id:'3103',name:'Nadia',role:'Procurement Manager'},{id:'3104',name:'Zahid',role:'Director'},{id:'9001',name:'Bilal',role:'Admin'}
+];
+const M=c=>MATERIALS.find(m=>m.code==c),P=n=>PROJECTS.find(p=>p.no===n);
+const rolesFor=usd=>TIERS.find(t=>usd<=t.max).roles;
+const approverFor=r=>USERS.find(u=>u.role===r);
+function buildChain(usd){const ch=rolesFor(usd).map(r=>{const a=approverFor(r);return{role:r,id:a.id,name:a.name,state:'Waiting',date:'',comment:''}});ch[0].state='Pending';return ch}
+let formFiles=[],lines=[],uid=1,prCounter=100103,cur=USERS[0],page='home';
+const fa={proj:'',req:'',from:'',to:''},fs={status:'',proj:'',req:'',from:'',to:''};
+
+function mkLine(req,m,qty,type,vendor,rs,re,proj,date,atts){
+ const total=qty*m.price,usd=total*RATES[m.cur];
+ return{id:'L-'+String(uid++).padStart(4,'0'),date,code:m.code,name:m.name,desc:m.desc,uom:m.uom,price:m.price,cur:m.cur,qty,total,type,vendor:vendor||'',rs:rs||'',re:re||'',project:proj,requester:{id:req.id,name:req.name},chain:buildChain(usd),idx:0,status:'Draft',pr:'',po:'',comment:'',attachments:atts||[],sel:false,history:[]}
+}
+function submitLine(l,date){l.status='Pending Approval';l.sel=false;l.history.push({when:date,who:l.requester.name,action:'Submitted',comment:''})}
+function decideLine(l,act,comment,date){
+ const c=l.chain[l.idx];c.date=date;c.comment=comment;l.comment=comment;l.sel=false;
+ if(act==='approve'){c.state='Approved';l.history.push({when:date,who:c.name,action:'Approved (L'+(l.idx+1)+')',comment});
+  if(l.idx<l.chain.length-1){l.idx++;l.chain[l.idx].state='Pending'}else{l.status='Approved';l.pr='PR-'+(prCounter++)}}
+ else{c.state='Rejected';l.status='Rejected';l.history.push({when:date,who:c.name,action:'Rejected',comment})}
+}
+(function seed(){
+ const R=USERS[0],H=USERS[1],mk=(...a)=>{const l=mkLine(...a);lines.push(l);return l};
+ let a=mk(R,M('MAT-001'),12,'Rental','Volt Rentals','2026-12-10','2026-12-11',P('PRJ-001'),'2026-11-23',['Quotation_Volt.pdf']);submitLine(a,'2026-11-23');
+ a=mk(R,M('MAT-001'),12,'Non-rental','','','',P('PRJ-001'),'2026-11-18',[]);submitLine(a,'2026-11-18');decideLine(a,'approve','Approve','2026-11-19');
+ a=mk(R,M('MAT-002'),50,'Non-rental','','','',P('PRJ-002'),'2026-11-17',[]);submitLine(a,'2026-11-17');decideLine(a,'reject','Value is high','2026-11-18');
+ a=mk(R,M('MAT-004'),1,'Non-rental','','','',P('PRJ-003'),'2026-11-19',['GenSet_Quote.pdf']);submitLine(a,'2026-11-19');decideLine(a,'approve','Within budget','2026-11-20');
+ a=mk(R,M('MAT-003'),2,'Non-rental','','','',P('PRJ-002'),'2026-11-24',['Pump_Quote.pdf']);submitLine(a,'2026-11-24');
+ a=mk(H,M('MAT-005'),20,'Non-rental','','','',P('PRJ-001'),'2026-11-10',['Harness_Quote.pdf']);submitLine(a,'2026-11-10');decideLine(a,'approve','','2026-11-11');
+ a=mk(H,M('MAT-001'),40,'Rental','Gulf Power Rentals','2026-12-01','2026-12-31',P('PRJ-002'),'2026-11-24',['Rental_Quote.pdf']);submitLine(a,'2026-11-24');
+ mk(R,M('MAT-002'),10,'Non-rental','','','',P('PRJ-001'),todayStr(),[]);
+ mk(R,M('MAT-003'),1,'Non-rental','','','',P('PRJ-003'),todayStr(),[]);
+ mk(R,M('MAT-001'),24,'Rental','Volt Rentals','2026-12-15','2026-12-20',P('PRJ-001'),todayStr(),[]);
+lines.forEach(l=>{if(!l.attachments.length)l.attachments=['Supporting_Document.pdf']});
+})();
+
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),3200)}
+const stLabel=s=>s==='Pending Approval'?'Pending':s;
+const pill=s=>`<span class="pill s-${stLabel(s)}">${s}</span>`;
+const EYE='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const DOC='<svg width="20" height="22" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 1h9l6 6v16H3zM12 1v6h6M10 11v7M6.5 14.5h7"/></svg>';
+const apr=l=>l.chain[l.idx];
+const attCell=(l,edit)=>edit?`<button class="ico sm" data-att="${l.id}">${DOC} Attach</button> <span class="mut">${l.attachments.length?l.attachments.length+' file(s)':''}</span>`:(l.attachments.length?`<button class="ico" data-view="${l.id}">${DOC} ${l.attachments.length}</button>`:'-');
+const COL={
+ chk:{r:l=>`<input type="checkbox" data-sel="${l.id}" ${l.sel?'checked':''}>`},
+ date:{h:'Request date',r:l=>l.date},code:{h:'Material code',r:l=>l.code},name:{h:'Equipment name',r:l=>l.name},desc:{h:'Desc',r:l=>l.desc},
+ qty:{h:'Quantity',n:1,r:l=>fmt(l.qty)},uom:{h:'UOM',r:l=>l.uom},price:{h:'Unit value',n:1,r:l=>fmt(l.price)},total:{h:'Total value',n:1,r:l=>fmt(l.total)},cur:{h:'Currency',r:l=>l.cur},
+ type:{h:'Rental / Non rental',r:l=>l.type},vendor:{h:'Vendor name',r:l=>l.vendor||'-'},rs:{h:'Rent start date',r:l=>l.rs||'-'},re:{h:'Rent end date',r:l=>l.re||'-'},
+ proj:{h:'Project #',r:l=>l.project.no},pdesc:{h:'Project desc',r:l=>l.project.desc},rid:{h:'Requester ID',r:l=>l.requester.id},rname:{h:'Requester name',r:l=>l.requester.name},
+ aid:{h:'Approver ID',r:l=>apr(l).id},aname:{h:'Approver name',r:l=>apr(l).name},level:{h:'Level',r:l=>`L${l.idx+1} of ${l.chain.length}`},
+ att:{h:'Attached doc'},view:{h:'View',r:l=>`<button class="ico" data-view="${l.id}" title="View details">${EYE}</button>`},
+ status:{h:'Status',r:l=>pill(l.status)},pr:{h:'PR#',r:l=>l.pr||'-'},po:{h:'PO#',r:l=>l.po||'-'},cmt:{h:'Comments',r:l=>l.comment||'-'},
+ del:{h:'',r:l=>`<button class="ico sm" data-del="${l.id}">Delete</button>`}
+};
+function tableHTML(tid,keys,rows,edit){
+ const all=rows.length&&rows.every(l=>l.sel);
+ return '<tr>'+keys.map(k=>`<th class="${COL[k].n?'n':''}">${k==='chk'?`<input type="checkbox" data-all="${tid}" ${all?'checked':''}>`:COL[k].h}</th>`).join('')+'</tr>'+
+  rows.map(l=>'<tr>'+keys.map(k=>`<td class="${COL[k].n?'n':''}">${k==='att'?attCell(l,edit):COL[k].r(l)}</td>`).join('')+'</tr>').join('');
+}
+const K_DRAFT=['chk','date','code','name','desc','qty','uom','price','total','cur','type','vendor','rs','re','proj','pdesc','rid','rname','aid','aname','att','del'];
+const K_AP=['chk','date','code','name','desc','qty','uom','price','total','cur','type','vendor','rs','re','proj','pdesc','rid','rname','level','att','view'];
+const K_ST=['date','code','name','desc','qty','uom','price','total','cur','type','vendor','rs','re','proj','pdesc','rid','rname','aid','aname','status','pr','po','cmt','view'];
+
+const inRange=(l,f,t)=>(!f||l.date>=f)&&(!t||l.date<=t);
+const draftRows=()=>lines.filter(l=>l.status==='Draft'&&l.requester.id===cur.id);
+const apRows=()=>lines.filter(l=>l.status==='Pending Approval'&&l.chain[l.idx].id===cur.id&&(!fa.proj||l.project.no===fa.proj)&&(!fa.req||l.requester.id===fa.req)&&inRange(l,fa.from,fa.to));
+const visible=()=>lines.filter(l=>l.status!=='Draft'&&(cur.role==='Admin'||l.requester.id===cur.id||l.chain.some(c=>c.id===cur.id)));
+const stRows=()=>visible().filter(l=>(!fs.status||l.status===fs.status)&&(!fs.proj||l.project.no===fs.proj)&&(!fs.req||l.requester.id===fs.req)&&inRange(l,fs.from,fs.to));
+
+/* ---- navigation ---- */
+const TITLES={home:'PR Approval Application',create:'Create PR',approve:'View Requests',status:'View Status'};
+function go(p){page=p;document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));
+ $('#ttl').textContent=TITLES[p];$('#btnHome').style.display=p==='home'?'none':'';$('#rfAll').style.display=(p==='approve'||p==='status')?'':'none';render()}
+
+/* ---- create ---- */
+function resetForm(){
+ ['fName','fDesc','fUom','fPrice','fCur','fTotal','fProjDesc','fAid','fAname','fRoute'].forEach(i=>$('#'+i).value='');
+ $('#fMat').value='';$('#fProj').value='';$('#fQty').value=1;$('#fVendor').value='';$('#fRs').value='';$('#fRe').value='';formFiles=[];renderChips();
+ document.querySelector('input[name=rt][value="Non-rental"]').checked=true;rentalToggle();$('#lineErr').textContent='';
+}
+function calc(){
+ const m=M($('#fMat').value),q=+$('#fQty').value||0;
+ if(!m){['fName','fDesc','fUom','fPrice','fCur','fTotal','fAid','fAname','fRoute'].forEach(i=>$('#'+i).value='');return}
+ $('#fName').value=m.name;$('#fDesc').value=m.desc;$('#fUom').value=m.uom;$('#fPrice').value=fmt(m.price);$('#fCur').value=m.cur;$('#fTotal').value=fmt(q*m.price);
+ const ch=buildChain(q*m.price*RATES[m.cur]);$('#fAid').value=ch[0].id;$('#fAname').value=ch[0].name;
+ $('#fRoute').value=ch.map((c,i)=>`L${i+1} ${c.role} (${c.name})`).join(' > ');
+}
+function rentalToggle(){const r=document.querySelector('input[name=rt]:checked').value==='Rental';['fVendor','fRs','fRe'].forEach(i=>{$('#'+i).disabled=!r;if(!r)$('#'+i).value=''})}
+function addLine(){
+ const proj=P($('#fProj').value),m=M($('#fMat').value),q=+$('#fQty').value,type=document.querySelector('input[name=rt]:checked').value;
+ const v=$('#fVendor').value.trim(),rs=$('#fRs').value,re=$('#fRe').value;let e='';
+ if(!m)e='Select a material code.';else if(!(q>0)||!Number.isInteger(q))e='Quantity must be a whole number greater than 0.';else if(!proj)e='Select a project number.';
+ else if(type==='Rental'){if(!v)e='Select an approved vendor for rental lines.';else if(!rs||!re)e='Rent start and end dates are required.';else if(re<rs)e='Rent end date cannot be before the start date.'}
+ if(!e&&!formFiles.length)e='Attach at least one document to this line.'
+ $('#lineErr').textContent=e;if(e)return;
+ lines.push(mkLine(cur,m,q,type,v,rs,re,proj,todayStr(),[...formFiles]));resetForm();toast('Line added.');render();
+}
+function submitSel(){
+ const sel=draftRows().filter(l=>l.sel);
+ if(sel.some(l=>!l.attachments.length)){$('#subErr').textContent='Every line needs at least one attached document.';return}
+ $('#subErr').textContent='';sel.forEach(l=>submitLine(l,todayStr()));
+ toast(sel.length+' line(s) submitted. Approvers notified.');go('status');
+}
+function renderChips(){$('#fChips').innerHTML=formFiles.map((n,i)=>`<span class="fchip">${n}<button data-rmf="${i}" title="Remove">x</button></span>`).join('')}
+function addFiles(list){
+ const ok=['pdf','xlsx','docx','jpg','jpeg','png'];let bad='';
+ [...list].forEach(f=>{const ext=f.name.split('.').pop().toLowerCase();if(!ok.includes(ext))bad=`"${f.name}" is not an allowed type.`;else if(f.size>10485760)bad=`"${f.name}" is over 10 MB.`;else formFiles.push(f.name)});
+ $('#lineErr').textContent=bad;renderChips();
+}
+
+/* ---- approval ---- */
+function decide(act){
+ const sel=apRows().filter(l=>l.sel),c=$('#apComment').value.trim();
+ if(act==='reject'&&!c){$('#apErr').textContent='Enter a comment to reject.';return}
+ $('#apErr').textContent='';
+ sel.forEach(l=>decideLine(l,act,c,todayStr()));$('#apComment').value='';
+ toast(act==='approve'?sel.length+' line(s) approved.':sel.length+' line(s) rejected.');render();
+}
+
+/* ---- modal ---- */
+function openView(id){
+ const l=lines.find(x=>x.id===id);
+ $('#modal').innerHTML=`<h3><span>${l.id} ${pill(l.status)}</span><button class="ico sm" id="mClose">Close</button></h3>
+ <div class="kv"><div><span>Request date</span>${l.date}</div><div><span>Material</span>${l.code} ${l.name}</div><div><span>Description</span>${l.desc}</div>
+ <div><span>Quantity</span>${fmt(l.qty)} ${l.uom}</div><div><span>Unit value</span>${fmt(l.price)} ${l.cur}</div><div><span>Total value</span><b>${fmt(l.total)} ${l.cur}</b></div>
+ <div><span>Type</span>${l.type}</div><div><span>Vendor</span>${l.vendor||'-'}</div><div><span>Rent period</span>${l.type==='Rental'?l.rs+' to '+l.re:'-'}</div>
+ <div><span>Project</span>${l.project.no} ${l.project.desc}</div><div><span>Requester</span>${l.requester.name} (${l.requester.id})</div><div><span>PR# / PO#</span>${l.pr||'-'} / ${l.po||'-'}</div></div>
+ <b>Approval route</b><div class="steps">${l.chain.map((c,i)=>`<div class="step ${c.state}"><div class="dot">${c.state==='Approved'?'✓':c.state==='Rejected'?'✕':i+1}</div><div><b>L${i+1}: ${c.role}</b><br><span class="mut">${c.name} (${c.id})</span><br><span class="mut">${c.state}${c.date?' on '+c.date:''}</span></div></div>`).join('')}</div>
+ <b>History</b><div class="tl">${l.history.map(h=>`<div><b>${h.action}</b> by ${h.who} <span class="mut">on ${h.when}</span>${h.comment?`<br><span class="mut">Comment: ${h.comment}</span>`:''}</div>`).join('')||'<span class="mut">No history yet</span>'}</div>
+ <b>Attached documents</b><div>${l.attachments.map(f=>`<span class="chip">${f}</span>`).join('')||'<span class="mut">None</span>'}</div>`;
+ $('#ov').classList.add('on');
+}
+
+/* ---- render ---- */
+function render(){
+ const pend=lines.filter(l=>l.status==='Pending Approval'&&l.chain[l.idx].id===cur.id).length;
+ $('#bdgAp').textContent=pend;$('#bdgAp').style.display=pend?'':'none';
+ $('#welcome').textContent='Welcome '+cur.name+' ('+cur.role+')';
+ $('#fDate').value=todayStr();$('#fReq').value=cur.id+' / '+cur.name;
+ const d=draftRows();$('#dEmpty').style.display=d.length?'none':'block';$('#tDraft').style.display=d.length?'':'none';
+ $('#tDraft').innerHTML=d.length?tableHTML('draft',K_DRAFT,d,false):'';
+ const n=d.filter(l=>l.sel).length;$('#selCount').textContent=d.length?`(${n} of ${d.length} selected)`:'';
+ $('#btnSubmit').disabled=!n;$('#btnSubmit').textContent=n?`Submit selected (${n})`:'Submit selected';
+ const a=apRows();$('#apEmpty').style.display=a.length?'none':'block';$('#tAp').style.display=a.length?'':'none';
+ $('#tAp').innerHTML=a.length?tableHTML('ap',K_AP,a,false):'';
+ const an=a.filter(l=>l.sel).length;$('#btnApprove').disabled=!an;$('#btnReject').disabled=!an;$('#apCount').textContent=an?an+' selected':'';$('#apCount').style.color='#d6d9f3';
+ const s=stRows();$('#stEmpty').style.display=s.length?'none':'block';$('#tSt').style.display=s.length?'':'none';
+ $('#tSt').innerHTML=s.length?tableHTML('st',K_ST,s,false):'';
+ $('#stScope').textContent=cur.role==='Admin'?'All lines (admin)':cur.role==='Requester'?'Your lines':'Your lines and lines routed to you';
+}
+function fillSelects(){
+ const pj='<option value="">Select Project #</option>'+PROJECTS.map(p=>`<option>${p.no}</option>`).join('');
+ const rq='<option value="">Select Requester</option>'+USERS.filter(u=>u.role==='Requester').map(u=>`<option value="${u.id}">${u.name} (${u.id})</option>`).join('');
+ ['apProj','stProj'].forEach(i=>$('#'+i).innerHTML=pj);['apReq','stReq'].forEach(i=>$('#'+i).innerHTML=rq);
+ $('#fVendor').innerHTML='<option value="">Select approved vendor</option>'+VENDORS.map(v=>`<option>${v.name}</option>`).join('');
+ $('#fProj').innerHTML='<option value="">Select project</option>'+PROJECTS.map(p=>`<option>${p.no}</option>`).join('');
+ $('#fMat').innerHTML='<option value="">Select material code</option>'+MATERIALS.map(m=>`<option>${m.code}</option>`).join('');
+ $('#userSel').innerHTML=USERS.map(u=>`<option value="${u.id}">${u.name} (${u.role})</option>`).join('');
+}
+function resetFilters(){Object.assign(fa,{proj:'',req:'',from:'',to:''});Object.assign(fs,{status:'',proj:'',req:'',from:'',to:''});
+ ['apProj','apReq','apFrom','apTo','stStatus','stProj','stReq','stFrom','stTo'].forEach(i=>$('#'+i).value='');render()}
+
+/* ---- wiring ---- */
+fillSelects();resetForm();
+$('#userSel').onchange=e=>{cur=USERS.find(u=>u.id===e.target.value);lines.forEach(l=>l.sel=false);render()};
+$('#notesTgl').onchange=e=>document.body.classList.toggle('notes',e.target.checked);
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+$('#btnHome').onclick=()=>go('home');$('#rfAll').onclick=resetFilters;
+$('#btnInstr').onclick=()=>{$('#modal').innerHTML='<h3><span>How to use this app</span><button class="ico sm" id="mClose">Close</button></h3><ol><li>Create PR: add one line at a time, attach documents, tick the lines and submit.</li><li>View Requests: approvers tick lines and approve or reject in bulk. A comment is required to reject.</li><li>View Status: track every line, its PR# and PO#, and download a report.</li></ol>';$('#ov').classList.add('on')};
+$('#ov').onclick=e=>{if(e.target.id==='ov'||e.target.id==='mClose')$('#ov').classList.remove('on')};
+$('#fMat').onchange=calc;$('#fQty').oninput=calc;
+$('#fProj').onchange=e=>$('#fProjDesc').value=(P(e.target.value)||{desc:''}).desc;
+document.querySelectorAll('input[name=rt]').forEach(r=>r.onchange=rentalToggle);
+$('#btnAdd').onclick=addLine;$('#btnClear').onclick=resetForm;$('#btnSubmit').onclick=submitSel;
+$('#fFiles').onchange=e=>{addFiles(e.target.files);e.target.value=''};
+$('#fChips').onclick=e=>{if(e.target.dataset.rmf!==undefined){formFiles.splice(+e.target.dataset.rmf,1);renderChips()}};
+$('#btnApprove').onclick=()=>decide('approve');$('#btnReject').onclick=()=>decide('reject');
+$('#btnReport').onclick=()=>toast('Report of '+stRows().length+' line(s) would download as Excel (Power Automate flow).');
+function tableClick(e,rowsFn){
+ const t=e.target,id=t.dataset.sel,all=t.dataset.all;
+ if(id){lines.find(l=>l.id===id).sel=t.checked;render()}
+ else if(all){rowsFn().forEach(l=>l.sel=t.checked);render()}
+ else{const b=t.closest('[data-view],[data-del]');if(!b)return;
+  if(b.dataset.view)openView(b.dataset.view);
+  else if(b.dataset.del){lines=lines.filter(l=>l.id!==b.dataset.del);render()}}
+}
+$('#tDraft').onclick=e=>tableClick(e,draftRows);$('#tAp').onclick=e=>tableClick(e,apRows);$('#tSt').onclick=e=>tableClick(e,stRows);
+const bind=(id,obj,key)=>$('#'+id).onchange=e=>{obj[key]=e.target.value;render()};
+bind('apProj',fa,'proj');bind('apReq',fa,'req');bind('apFrom',fa,'from');bind('apTo',fa,'to');
+bind('stStatus',fs,'status');bind('stProj',fs,'proj');bind('stReq',fs,'req');bind('stFrom',fs,'from');bind('stTo',fs,'to');
+render();
+</script>
+</body>
+</html>
