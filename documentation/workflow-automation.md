@@ -1,34 +1,64 @@
 # Workflow automation
 
-## What is visible
+## Purchase Requisition submission
 
-The supplied workflow screenshot shows:
+The requester can prepare multiple Purchase Requisition lines and submit selected lines together. Each line is managed as an individual SharePoint item with its own status:
 
-- A SharePoint trigger labeled “When an item is created or modified.”
-- A notification-key step and a condition.
-- An update-item step and actions labeled GetApprover and GetRequester on one branch.
-- A switch with branches labeled Pending Approval, Approved, and Rejected.
-- Email actions visible under those status branches.
+- Draft
+- Pending Approval
+- Approved
+- Rejected
 
-This is a visual inspection of a workflow designer screenshot. It does not verify the flow's exact configuration, conditions, recipients, error handling, successful execution, or delivery of email.
+When lines are submitted, the assigned approver receives one grouped email containing the submitted line details and a link to the application. The lines remain individually reviewable and approvable.
 
-## Application workflow evidence
+## Approver assignment and review
 
-The application screenshots show a Create PR screen with request-line fields, attachments, a draft-line table, and a submit-selected control. A View Requests screen shows approval/rejection controls. A status screen includes Pending Approval, Approved, and Rejected examples and PR/PO number fields.
+The requester assigns an approver using the approver's name and email address. Registered approvers can be selected through suggestions. The approver reviews pending request lines in the application and can approve or reject each line, with a comment.
 
-The screenshots do not establish the full state machine, ordering, concurrency behavior, or whether the displayed records are live application data.
+The exact client approval thresholds and routing tiers are not documented here. Approval-tier examples in the HTML wireframe are assumptions and must not be interpreted as the client's authoritative approval rules.
 
-## Approval assignment and onboarding
+## Approval and rejection notifications
 
-Approver information appears in the application screen, and the workflow screenshot includes a GetApprover action. The Manage users screen exposes an Approver control, and a separate access-request screen indicates administrator review.
+Power Automate sends status-based notifications:
 
-The wireframe proposes an amount-based approval matrix and contains an explicit comment that its tiers are assumed and must be replaced with client values. Do not present those thresholds, roles, or multi-level routing as confirmed business rules. No evidence establishes dynamic approver onboarding.
+| Status or event | Recipient | Notification |
+|---|---|---|
+| PR submitted | Assigned approver | Grouped email containing request-line details and an application link |
+| Approved | Requester | Approval confirmation, PR number, and PO follow-up instructions |
+| Rejected | Requester | Rejection details and approver comment |
 
-## Clarifications required
+A duplicate-notification guard was implemented to prevent repeated emails when the flow updates the SharePoint item that triggered it.
 
-- Which approval rules and approver assignment method were deployed?
-- Does a request line or a grouped PR drive each workflow run?
-- What exact events generate or update PR and PO numbers?
-- Which email messages are sent, to whom, and under what tested conditions?
-- How are flow failures, resubmissions, and duplicate events handled?
-- Is a new access request connected to user provisioning or only reviewed by an administrator?
+## PR and PO number handling
+
+After approval, a PR number is generated for each request line and can be edited by the requester. The requester enters the PO number after approval. A rejected request line can be copied into a new request.
+
+## Dynamic approver onboarding
+
+The solution includes an onboarding path for an approver who is not yet registered in the application:
+
+1. The requester enters the approver's email address on the request.
+2. The approver receives the grouped request notification and application link.
+3. If the approver is not registered, they open the application link and submit an access request.
+4. The access request checks whether the sign-in email matches an approver email associated with a pending request.
+5. If the email matches, the access request is automatically approved and the user is added to the user list as an active approver.
+6. Other access requests are routed to Admin users for review.
+
+**Validation boundary:** This automatic approval path was implemented, but it had not yet been tested end-to-end with a second real user. It should not be described as fully validated for all users.
+
+## Access request notifications
+
+When a new access request is submitted, Admin users receive a notification. The applicant receives an email after an access request decision.
+
+Application access and SharePoint site access are separate. Each user must also receive the required SharePoint site membership and permissions from the client.
+
+## Report delivery
+
+The report workflow sends the filtered CSV report to the logged-in user by email. The file is delivered as CSV, not as a native XLSX workbook.
+
+## Client-side configuration dependencies
+
+- SharePoint site membership and appropriate permissions for intended users.
+- Shared mailbox configuration, if the client requires notifications to be sent from a shared mailbox.
+- Final Power Automate flow ownership and co-owner arrangements.
+- Confirmation that the flows are aligned with the intended client environment.
