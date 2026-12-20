@@ -1,129 +1,208 @@
 # Industrial Procurement Automation: Purchase Requisition (PR)-to-Purchase Order (PO) Automation
 
-> **Portfolio case study.** The client is referred to only as “a multinational oil and gas company.” Supplied screenshots are included as provided, retaining any masks already present. Per the project owner, other visible sample values are dummy. The interactive HTML wireframe is included as a design-stage demo, with selected requester, equipment, and project values anonymized; it is not the final application.
+> **Portfolio case study** | Delivered for a multinational oil and gas company. The client name and identifying business information are not disclosed.
+
+A Microsoft Power Platform solution designed and developed to automate the procurement cycle from **Purchase Requisition (PR) to Purchase Order (PO)**, with the goal of eliminating manual follow-ups, reducing email communication, and making request approval and tracking easier to manage.
+
+**Project status: Completed delivery.** The Power Apps solution and supporting Power Automate workflows were built and core workflows were tested. A small number of client-side configuration items and further validation steps remained outside the completed delivery.
+
+---
 
 ## Project overview
 
-Industrial Procurement Automation is a Microsoft business application project designed to automate the procurement cycle from Purchase Requisition (PR) to Purchase Order (PO). The goal was to eliminate manual follow-ups, reduce email communication, and provide a more trackable PR-to-PO process.
+The solution brings Purchase Requisition creation, line-level approval, request tracking, user access management, notifications, and reporting into a single Power Apps application.
 
-The solution was independently designed and developed in the client’s Microsoft environment using Power Apps, SharePoint, Power Automate, and Outlook. The available materials show application screens, a workflow diagram, and an interactive HTML wireframe, but do not include production Power Apps source, test records, or evidence of production deployment. This case study therefore distinguishes visible design evidence from behavior that still requires client-side validation.
+I independently designed and developed the solution in the client's Microsoft environment. The work covered the application experience, SharePoint-backed process data, Power Automate workflows, notification logic, and reporting.
 
-## Business challenge
+The project was approached as a business-process automation assignment, not simply an application build. Before development, I reviewed the requirements and existing workflow concept, created an interactive HTML wireframe to validate the proposed screens and interactions, and shared a walkthrough with the client. Feedback was incorporated before building the application.
 
-The project brief describes a procurement process that relied on manual follow-ups and email communication. The work focused on a digital Purchase Requisition (PR) experience, approval handling, request status visibility, and PR/PO tracking.
+## Business challenge and objectives
 
-## Project objectives
+The procurement process involved manual follow-ups and email communication to move Purchase Requisitions through review and approval.
+
+The project objectives were to:
 
 - Automate the procurement cycle from Purchase Requisition (PR) to Purchase Order (PO).
-- Reduce manual follow-ups and email communication.
-- Give requesters and approvers a way to submit, review, and track PRs.
-- Support access management and reporting needs shown in the supplied materials.
+- Reduce manual follow-ups between requesters and approvers.
+- Reduce email communication by using automated, status-based notifications.
+- Provide visibility into request status and approval outcomes.
+- Support procurement reporting and user access management.
 
-## Solution overview
+## Solution at a glance
 
-The application materials show a Power Apps interface for creating PR lines, reviewing requests, viewing status, managing access, and opening a report. A supplied workflow screenshot shows a SharePoint item trigger, status-based branches, approver/requester lookup actions, and email actions.
-
-The diagram is a **conceptual summary of the supplied evidence**, not a verified deployment diagram. Exact SharePoint lists, connectors, permissions, workflow behavior, and environment configuration require client validation. See [Solution overview](documentation/solution-overview.md) and [Solution architecture](diagrams/architecture/solution-architecture.md).
-
-## Technology stack
-
-| Technology | Evidence in the project materials |
+| Area | Implemented solution |
 |---|---|
-| Microsoft Power Apps | Application screens and an interactive HTML wireframe |
-| Microsoft SharePoint | SharePoint-triggered flow screenshot; SharePoint-backed data is described in wireframe build notes |
-| Microsoft Power Automate | Workflow screenshot with a SharePoint trigger, conditions, status branches, and email actions |
-| Microsoft Outlook | Email actions are visible in the workflow screenshot; delivery behavior is not verified |
+| Application | Microsoft Power Apps Canvas App |
+| Process data | Microsoft SharePoint |
+| Workflow automation | Microsoft Power Automate |
+| Notifications | Microsoft Outlook |
+| Request handling | Multi-line Purchase Requisition creation and line-level status management |
+| Approval | Approver review, approval/rejection, and comments |
+| Tracking | Request status, PR number, and PO number handling |
+| Reporting | Filtered report view and CSV report delivery by email |
+| Access management | Access requests, Admin and Approver roles, and user activation controls |
 
-## Application screens and functions
+## Application screens and capabilities
 
-The supplied screenshots show these screens and controls. A screenshot demonstrates a screen’s appearance, not necessarily that the associated feature is fully implemented or tested.
+### Home and role-based navigation
 
-| Screen | Function shown |
-|---|---|
-| Home | Navigation to Create PR, View Requests, View Status, Admin panel, Manage Access, and Report |
-| Create PR | Material and project selection, request-line fields, attachments, draft lines, and selected-line submission |
-| View Requests | Request lines with status/approver information and approval or rejection controls |
-| View Status / line details | Request status, PR and PO number fields, comments, attachments, and line details |
-| Request access / Manage users | Access request form and user records with Admin, Approver, and Active controls |
-| Report | Date and status filters, summary counts, a request table, and a Download Excel control |
+The Home screen provides navigation to the main areas of the application. Access to application functions is controlled by user roles.
 
-More detail and evidence limitations are in [Application features](documentation/application-features.md).
+![Home screen of the Industrial Procurement Automation application](screenshots/application/home.png)
 
-## Purchase Requisition (PR) workflow
+### Create Purchase Requisition
 
-The screens show a requester creating one or more request lines, selecting material and project information, attaching files, and submitting selected lines. A View Requests screen shows approver review controls. The status view includes Pending Approval, Approved, and Rejected states, as well as PR and PO number fields.
+Requesters can prepare Purchase Requisition lines and submit selected lines for approval. The creation process supports:
 
-The supplied HTML is explicitly labeled a demo wireframe. Its detailed validation rules, approval thresholds, sample data, and simulated actions must not be treated as confirmed client business rules. See [Workflow automation](documentation/workflow-automation.md) for what is visible versus what still needs confirmation.
+- Multiple request lines in one submission.
+- Material and project selection.
+- Equipment details.
+- Rental and non-rental request lines.
+- Quantity, currency, conversion, and total calculations.
+- Vendor and rental-period details where applicable.
+- Document attachments.
+- Approver assignment.
+
+![Create Purchase Requisition screen](screenshots/application/create-pr.png)
+
+### View Requests and approval
+
+Approvers can review pending request lines, inspect line details, add comments, and approve or reject requests. A group of submitted lines can be included in one notification email to the assigned approver, while the approval decision is handled at the individual line level.
+
+### View Status and request details
+
+Requesters can track the status of their submitted lines and review request details. The status view supports filtering and search. Request details include PR and PO number information, comments, and attachments.
+
+After approval, a PR number is generated for each line and can be edited by the requester. The requester enters the PO number after approval.
+
+![Request status screen](screenshots/application/request-status.png)
+
+![Purchase Requisition line details](screenshots/application/request-line-details.png)
 
 ## Approval and notification automation
 
-The workflow screenshot shows a SharePoint item-created-or-modified trigger, a condition, approver/requester lookup steps, a status switch, and email actions in the Pending Approval, Approved, and Rejected branches. The screenshot does not establish that notifications were successfully delivered, that every branch was tested, or which exact business rules trigger each action.
+Power Automate supports status-based notifications and related process updates.
 
-The request-access screen says an administrator will review an access request. The Manage users screen exposes Admin, Approver, and Active controls. Automated or dynamic approver onboarding is **not established** by the available evidence.
+The implemented notification scenarios include:
+
+| Event | Notification |
+|---|---|
+| PR submitted | One grouped email to the assigned approver, containing the submitted request lines and an application link |
+| PR approved | Confirmation to the requester, including the PR number and PO follow-up instructions |
+| PR rejected | Rejection notification to the requester, including the approver's comment |
+| New access request | Notification to Admin users |
+| Access request decision | Approval or rejection notification to the applicant |
+| Report request | Filtered CSV report sent to the logged-in user by email |
+
+A duplicate-notification guard was included to prevent repeated notifications when a flow updates the SharePoint item that triggered it.
 
 ## User access management
 
-The supplied screens show a new-user access request form and a Manage users screen with employee details and Admin, Approver, and Active controls. The form indicates that an administrator reviews requests. The underlying identity source, authorization model, access-request workflow, and permission enforcement require validation.
+The application includes an access request process and user management functions.
 
-## Reporting capabilities
+- Users can submit an application access request.
+- Admin users can review access requests.
+- Admins can add users, activate or deactivate accounts, and manage Admin and Approver permissions.
+- The application supports assigning the relevant PSL to users.
 
-The Report screenshot shows date and status filters, summary counts, a request table, and a Download Excel control. The wireframe describes a filtered Excel or CSV export through Power Automate, but the interactive demo only simulates the download with a message. The export format, data scope, and actual download behavior require validation. See [Reporting](documentation/reporting.md).
+### Dynamic approver onboarding
 
-## Screenshots
+A dynamic onboarding path was implemented for an approver who is not yet registered in the application:
 
-The images below are copies of the supplied screenshots with any existing masks retained. No additional black-box masks have been applied. Per the project owner, unmasked sample values are dummy. See [screenshot notes](screenshots/README.md).
+1. The requester enters the approver's email address when preparing the request.
+2. The approver receives an email with request details and an application link.
+3. If the approver is not registered, they can open the link and submit an access request.
+4. The access request checks whether the sign-in email matches an approver email on a pending request.
+5. When it matches, the access request is automatically approved and the user is added as an active approver.
+6. Other access requests follow the Admin review process.
 
-### Application
+**Validation note:** The automatic onboarding path was implemented, but its end-to-end behavior with a second real user remained to be tested.
 
-| Screen | Screenshot |
-|---|---|
-| Home | ![PR-to-PO application home screen](screenshots/application/home.png) |
-| Create PR | ![Create PR screen](screenshots/application/create-pr.png) |
-| Request access | ![Request access screen](screenshots/application/access-request.png) |
-| Manage users | ![Manage users screen](screenshots/application/manage-users.png) |
-| View Status | ![Request status screen](screenshots/application/request-status.png) |
-| Line details | ![Request line details](screenshots/application/request-line-details.png) |
+Application access and SharePoint site access are separate. Each user also needs the required SharePoint site membership and permissions. Submitting the application access form does not itself grant SharePoint site membership.
 
-### Reporting
+![Access request screen](screenshots/application/access-request.png)
 
-![Report screen](screenshots/reporting/request-report.png)
+![Manage users screen](screenshots/application/manage-users.png)
 
-### Approval and notification workflow
+## Procurement reporting
 
-![Power Automate approval and notification workflow screenshot](screenshots/approval-workflow/approval-notification-flow.png)
+The Report screen provides summary cards for Total, Pending, Approved, and Rejected requests, together with date and status filters and a request preview table.
+
+The report includes fields such as PR number, request date, material, equipment, total value in USD, status, requester, and approver.
+
+Report visibility follows the application role:
+
+- Admin users can view all applicable request lines.
+- Other users can view lines where they are the requester or approver.
+- Draft lines are excluded.
+
+The report delivery workflow generates a filtered CSV file and emails it to the logged-in user. The delivered export is CSV, not a native XLSX workbook.
+
+![Procurement report screen](screenshots/reporting/request-report.png)
 
 ## Solution architecture
 
-The materials support a high-level view of Power Apps, SharePoint, Power Automate, and Outlook, but do not establish all integration details. The Mermaid diagram in [Solution architecture](diagrams/architecture/solution-architecture.md) marks its evidence boundaries and should not be read as a production deployment specification.
+The solution uses Power Apps for the application interface, SharePoint for process data, Power Automate for workflow automation, and Outlook for notifications and report delivery.
 
-## Testing and delivery status
+The diagram below is a high-level representation of the solution components. It is not intended to expose client-specific environment configuration or internal data structures.
 
-**Status: implementation and production validation are not established by the supplied evidence.**
-
-- **Visible in supplied screenshots:** application pages and controls; a workflow designer view with status branches and email actions.
-- **Demonstrated by supplied HTML:** an interactive, simulated wireframe. Its behaviors and sample values are not proof of the deployed app.
-- **Testing evidence supplied:** none. No test cases, execution results, or acceptance records were provided.
-- **Deployment evidence supplied:** none. This portfolio does not claim production deployment or operational status.
-- **Requires further validation:** data persistence, approval routing and outcomes, email delivery, access enforcement, PR/PO number handling, report export, and end-to-end operation.
-
-The development approach, delivery status, and validation gaps are documented in [Testing and delivery](documentation/testing-and-delivery.md).
-
-## Remaining client-side dependencies and validation
-
-Before describing the solution as fully validated or operational, confirm:
-
-1. Which workflow screenshot corresponds to the delivered flow and whether the displayed branches were tested.
-2. The authoritative approval rules, approver assignment behavior, and whether approvals are single- or multi-level.
-3. When and how the PR number is assigned, and who enters or updates the PO number.
-4. The implemented SharePoint data sources, columns, and retention/access configuration.
-5. Access-request review steps and how Admin and Approver permissions are enforced.
-6. Whether the report downloads successfully, its supported format (Excel, CSV, or both), and its data scope.
-7. Whether client acceptance, deployment, and production operation can be documented.
-
-See [Business requirements](documentation/business-requirements.md) for the evidence-based scope and [Testing and delivery](documentation/testing-and-delivery.md) for the release checklist.
+See [Solution architecture](diagrams/architecture/solution-architecture.md) for the diagram and its notes.
 
 ## Development approach
 
-As provided in the project brief, requirements were collected and reviewed, the existing workflow concept was examined, and an interactive HTML wireframe was created, reviewed, and refined. A walkthrough was shared with the client, feedback was incorporated before application development, and the solution was independently designed and developed in the client’s Microsoft environment.
+The work followed these stages:
 
-The original wireframe remains unchanged in the source materials. The repository copy uses neutral requester, equipment, and project values; its explicit approval-tier assumptions are not confirmed client rules. See [wireframe notes](wireframe/README.md).
+1. **Requirements review:** Collected the project requirements and reviewed the existing workflow concept and available screenshots.
+2. **Wireframe design:** Built an interactive HTML wireframe to make the proposed screens, user interactions, and process flow easier to review.
+3. **Client walkthrough:** Recorded and shared a walkthrough of the wireframe. Incorporated client feedback and refinements before development.
+4. **Application development:** Independently designed and built the Power Apps Canvas App and supporting Power Automate workflows in the client's Microsoft environment.
+5. **Testing and handover:** Tested the core request, approval, notification, PO number, and reporting workflows and completed delivery.
+
+The [HTML wireframe](wireframe/PR%20Approval%20App%20-%20Wireframe%20v3.html) is retained as a design-stage reference. It is not the final application. Any simulated behavior or assumed approval tiers in the wireframe should not be interpreted as confirmed client business rules.
+
+## Testing and delivery status
+
+**Completed delivery:** The application and supporting Power Automate workflows were built, and core workflows were demonstrated through end-to-end testing on December 2, 2026.
+
+The test used one account in both requester and approver roles. The tested scenarios included:
+
+- Creating rental and non-rental request lines.
+- Submitting selected request lines.
+- Sending a grouped notification email to the approver.
+- Approving and rejecting request lines.
+- Sending approval and rejection notifications, including the rejection comment.
+- Saving a PO number.
+- Viewing report summary cards and sending the filtered CSV report by email.
+
+Earlier application checks also covered role-based behavior, user management, and request status tracking.
+
+### Remaining client-side dependencies and validation
+
+The following items remained for client-side configuration or further validation:
+
+- Testing the dynamic approver onboarding path with a second real user.
+- Ensuring all intended users have the required SharePoint site membership and permissions.
+- Configuring the shared mailbox and confirming final Power Automate flow ownership and co-owner arrangements.
+- Confirming the final flow environment alignment and any remaining procurement workflow refinements.
+
+The solution should not be described as fully operational for all users until these client-side items and additional user validation are complete.
+
+## Project materials
+
+- [Application screenshots](screenshots/README.md)
+- [Business requirements](documentation/business-requirements.md)
+- [Solution overview](documentation/solution-overview.md)
+- [Application features](documentation/application-features.md)
+- [Workflow automation](documentation/workflow-automation.md)
+- [Reporting](documentation/reporting.md)
+- [Testing and delivery](documentation/testing-and-delivery.md)
+- [Solution architecture](diagrams/architecture/solution-architecture.md)
+- [HTML wireframe](wireframe/README.md)
+
+---
+
+## Technologies
+
+**Microsoft Power Apps · Microsoft Power Automate · Microsoft SharePoint · Microsoft Outlook**
+
+*This case study describes the solution delivered for a multinational oil and gas company. Client identity, internal information, and confidential business details are intentionally excluded.*
